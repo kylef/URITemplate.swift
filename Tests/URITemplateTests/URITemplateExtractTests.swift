@@ -29,4 +29,13 @@ let testExtract: ((ContextType) -> Void) = {
     let template = URITemplate(template:"https://api.github.com/repos/{owner}")
     try expect(template.extract("https://api.github.com/repos/kylef/WebLinking")).to.beNil()
   }
+
+  $0.it("escapes literal regex metacharacters when extracting") {
+    let dotTemplate = URITemplate(template: "https://api.github.com/repos/{owner}")
+    try expect(dotTemplate.extract("https://apiXgithubYcom/repos/kylef")).to.beNil()
+
+    let parenTemplate = URITemplate(template: "https://example.com/foo(bar)/{id}")
+    try expect(parenTemplate.extract("https://example.com/foo(bar)/123")) == ["id": "123"]
+    try expect(parenTemplate.extract("https://example.com/foobar/123")).to.beNil()
+  }
 }
