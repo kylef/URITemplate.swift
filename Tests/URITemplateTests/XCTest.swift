@@ -80,6 +80,7 @@ public func testURITemplate() {
     }
 
     $0.describe("expansion", closure: testExpansion)
+    $0.describe("extraction", closure: testExtract)
     $0.describe("variables", closure: testVariables)
     $0.describe("integration", closure: testCases)
   }

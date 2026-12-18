@@ -192,7 +192,7 @@ public struct URITemplate : RawRepresentable, CustomStringConvertible, Equatable
   }
 
   var extractionRegex:NSRegularExpression? {
-    let regex = try! NSRegularExpression(pattern: "(\\{([^\\}]+)\\})|[^(.*)]", options: NSRegularExpression.Options(rawValue: 0))
+    let regex = try! NSRegularExpression(pattern: "(\\{([^\\}]+)\\})|([^{}]+)", options: NSRegularExpression.Options(rawValue: 0))
 
     let pattern = regex.substitute(self.template) { expression in
       if expression.hasPrefix("{") && expression.hasSuffix("}") {
